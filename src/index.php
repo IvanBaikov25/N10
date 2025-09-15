@@ -6,11 +6,13 @@ require_once 'src/Group.php';
 use Ivan\N10\Student;
 use Ivan\N10\Group;
 
-function printStudentInfo(Student $student): void {
+function printStudentInfo(Student $student): void
+{
     echo "Имя: " . $student->getFirstName() . ", Фамилия: " . $student->getLastName() . ", Средний балл: " . number_format($student->getAverage(), 2) . "\n";
 }
 
-function printGroupInfo(Group $group): void {
+function printGroupInfo(Group $group): void
+{
     echo "Название группы: " . $group->getGroupName() . ", Количество студентов: " . $group->getStudentsCount() . ", Общий средний балл: " . number_format($group->getGroupAverage(), 2) . "\n";
 }
 
@@ -46,6 +48,6 @@ printGroupInfo($group);
 // Вывод лучшего студента
 $bestStudent = $group->getBestStudent();
 if ($bestStudent !== null) {
-        echo "Лучший студент: " . $bestStudent->getFirstName() . " " . $bestStudent->getLastName() . ", Средний балл: " . number_format($bestStudent->getAverage(), 2) . "\n";
+    echo "Лучший студент: " . $bestStudent->getFirstName() . " " . $bestStudent->getLastName() . ", Средний балл: " . number_format($bestStudent->getAverage(), 2) . "\n";
 }
 ?>
